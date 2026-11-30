@@ -54,7 +54,7 @@ func Load() (*Config, error) {
 	rawOrigins := getEnv("CORS_ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:3000")
 	var origins []string
 	for _, o := range strings.Split(rawOrigins, ",") {
-		trimmed := strings.TrimSpace(o)
+		trimmed := strings.TrimRight(strings.TrimSpace(o), "/")
 		if trimmed != "" {
 			origins = append(origins, trimmed)
 		}
