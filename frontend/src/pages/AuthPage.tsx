@@ -1,11 +1,23 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Loader2, Network, ShieldCheck, Zap } from 'lucide-react';
-import { ApiError } from '../api/client';
+import { api, ApiError } from '../api/client';
 import { BrandLogo } from '../components/BrandLogo';
 import { useApp } from '../context/AppContext';
 
 type AuthMode = 'login' | 'register';
+
+function formatUsersLabel(count: number): string {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  let word = 'пользователей';
+  if (mod10 === 1 && mod100 !== 11) {
+    word = 'пользователь';
+  } else if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
+    word = 'пользователя';
+  }
+  return `${count.toLocaleString('ru-RU')} ${word}`;
+}
 
 export const AuthPage: React.FC = () => {
   const navigate = useNavigate();
@@ -16,6 +28,24 @@ export const AuthPage: React.FC = () => {
   const [password, setPassword] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [usersCount, setUsersCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    api
+      .getStats()
+      .then((res) => {
+        if (!cancelled && typeof res.users_count === 'number') {
+          setUsersCount(res.users_count);
+        }
+      })
+      .catch(() => {
+        // Keep null fallback if backend is unreachable
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const isLogin = mode === 'login';
 
@@ -123,7 +153,7 @@ export const AuthPage: React.FC = () => {
                 </span>
               </div>
               <span className="font-mono text-mono-sm text-muted-foreground tabular-nums shrink-0">
-                1,420+
+                {usersCount !== null ? usersCount.toLocaleString('ru-RU') : '—'}
               </span>
             </div>
           </div>
@@ -252,7 +282,7 @@ export const AuthPage: React.FC = () => {
                 v2.4 · BUILDER NETWORK
               </span>
               <span className="font-mono text-mono-sm text-primary tabular-nums">
-                1,420+ фаундеров
+                {usersCount !== null ? formatUsersLabel(usersCount) : '—'}
               </span>
             </div>
           </article>

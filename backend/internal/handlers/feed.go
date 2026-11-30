@@ -86,7 +86,7 @@ func (h *FeedHandler) GetFeed(w http.ResponseWriter, r *http.Request) {
 			  FROM swipes s
 			  WHERE s.swiper_id = $1 AND s.target_id = u.id
 		  )
-		ORDER BY overlap_count DESC, (u.interests && $2::text[]) DESC, u.created_at DESC
+		ORDER BY overlap_count DESC, (u.email NOT LIKE '%@cofoundr.dev') DESC, (u.interests && $2::text[]) DESC, u.created_at DESC
 		LIMIT $3
 	`, userID, myInterests, limit)
 	if err != nil {

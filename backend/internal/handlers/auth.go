@@ -151,6 +151,19 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, authResponse{Token: token, User: u})
 }
 
+// GetStats returns public platform statistics such as the real registered user count.
+func (h *AuthHandler) GetStats(w http.ResponseWriter, r *http.Request) {
+	var usersCount int64
+	if err := h.pool.QueryRow(r.Context(), `SELECT COUNT(*) FROM users`).Scan(&usersCount); err != nil {
+		writeError(w, http.StatusInternalServerError, "failed to load stats")
+		return
+	}
+
+	writeJSON(w, http.StatusOK, map[string]int64{
+		"users_count": usersCount,
+	})
+}
+
 func validateEmail(raw string) (string, error) {
 	email := strings.ToLower(strings.TrimSpace(raw))
 	if email == "" || len(email) > 254 {

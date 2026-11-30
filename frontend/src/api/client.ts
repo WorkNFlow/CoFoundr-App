@@ -74,6 +74,10 @@ async function request<T>(
 }
 
 export const api = {
+  getStats(): Promise<{ users_count: number }> {
+    return request<{ users_count: number }>('/api/stats', {}, false);
+  },
+
   register(email: string, password: string): Promise<AuthResponse> {
     return request<AuthResponse>(
       '/api/auth/register',

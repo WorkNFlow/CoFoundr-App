@@ -10,7 +10,10 @@ interface UseWebSocketOptions {
   onError?: (error: string) => void;
 }
 
-const WS_BASE_URL = (import.meta.env.VITE_WS_URL || 'ws://localhost:8080').replace(/\/$/, '');
+const RAW_API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/$/, '');
+const WS_BASE_URL = (
+  import.meta.env.VITE_WS_URL || RAW_API_URL.replace(/^http/, 'ws')
+).replace(/\/$/, '');
 const RECONNECT_DELAY_MS = 2500;
 const PING_INTERVAL_MS = 25000;
 

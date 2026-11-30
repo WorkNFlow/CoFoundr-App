@@ -18,6 +18,7 @@ type Config struct {
 	JWTSecret          string
 	JWTTTL             time.Duration
 	CORSAllowedOrigins []string
+	EnableDemoBots     bool
 }
 
 // Load reads .env (if present) and parses required environment variables.
@@ -59,6 +60,15 @@ func Load() (*Config, error) {
 		}
 	}
 
+	enableDemoBots := true
+	if raw := strings.TrimSpace(os.Getenv("ENABLE_DEMO_BOTS")); raw != "" {
+		parsed, err := strconv.ParseBool(raw)
+		if err != nil {
+			return nil, fmt.Errorf("ENABLE_DEMO_BOTS must be a boolean")
+		}
+		enableDemoBots = parsed
+	}
+
 	return &Config{
 		Port:               port,
 		Env:                env,
@@ -66,6 +76,7 @@ func Load() (*Config, error) {
 		JWTSecret:          jwtSecret,
 		JWTTTL:             time.Duration(ttlHours) * time.Hour,
 		CORSAllowedOrigins: origins,
+		EnableDemoBots:     enableDemoBots,
 	}, nil
 }
 
