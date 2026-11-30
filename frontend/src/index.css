@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --background: #09090B;
+  --foreground: #FAFAFA;
+  --muted-foreground: #A1A1AA;
+  --card: #121215;
+  --card-elevated: #18181B;
+  --border: rgba(255, 255, 255, 0.08);
+  --primary: #10B981;
+  --destructive: #F43F5E;
+}
+
+@theme {
+  --color-background: #09090B;
+  --color-on-background: #FAFAFA;
+  --color-surface: #121215;
+  --color-on-surface: #FAFAFA;
+  --color-surface-elevated: #18181B;
+  --color-on-surface-elevated: #FAFAFA;
+  --color-muted-foreground: #A1A1AA;
+  --color-primary: #10B981;
+  --color-on-primary: #002113;
+  --color-primary-container: #003824;
+  --color-on-primary-container: #6FFBBE;
+  --color-destructive: #F43F5E;
+  --color-on-destructive: #40000D;
+  --color-destructive-container: #40000D;
+  --color-on-destructive-container: #FFDADB;
+  --color-outline: #27272A;
+  --color-outline-subtle: #1F1F23;
+
+  --font-sans: "Inter", sans-serif;
+  --font-headline: "Inter", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --text-headline-lg: clamp(1.5rem, 2.5vw, 1.75rem);
+  --text-headline-lg--line-height: 1.21;
+  --text-headline-lg--letter-spacing: -0.02em;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: clamp(1.25rem, 2vw, 1.5rem);
+  --text-headline-md--line-height: 1.33;
+  --text-headline-md--letter-spacing: -0.02em;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-md: 1.125rem;
+  --text-title-md--line-height: 1.33;
+  --text-title-md--letter-spacing: -0.015em;
+  --text-title-md--font-weight: 600;
+
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.5;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.38;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.43;
+  --text-label-lg--font-weight: 500;
+
+  --text-mono-md: 0.8125rem;
+  --text-mono-md--line-height: 1.38;
+  --text-mono-md--font-weight: 600;
+
+  --text-mono-sm: 0.75rem;
+  --text-mono-sm--line-height: 1.33;
+  --text-mono-sm--font-weight: 500;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
